@@ -17,13 +17,21 @@ export class ExpenseService {
     return this.http.get<Expense[]>(this.apiUrl);
   }
 
+  // addExpense(expense: Expense): Observable<Expense> {
+  //   return this.http.post<Expense>(this.apiUrl, expense);
+  // }
   addExpense(expense: Expense): Observable<Expense> {
-    return this.http.post<Expense>(this.apiUrl, expense);
+    // 🚀 Let json-server handle the ID
+    const { id, ...expenseData } = expense;
+    return this.http.post<Expense>(this.apiUrl, expenseData);
   }
-
+  getExpenseById(id:number): Observable<Expense>{
+    return this.http.get<Expense>(`${this.apiUrl}/${id}`);
+  }
   updateExpense(expense: Expense): Observable<Expense> {
     return this.http.put<Expense>(`${this.apiUrl}/${expense.id}`, expense);
   }
+
 
   deleteExpense(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);

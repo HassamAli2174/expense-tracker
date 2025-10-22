@@ -5,14 +5,24 @@ import { RouterModule } from "@angular/router";
   selector: 'app-root',
   standalone: true,
   template: `
-    <div class="container mt-4">
-      <h1 class="text-center mb-4">💰 Expense Tracker</h1>
-      <nav class="mb-3">
-        <a routerLink="/" class="btn btn-primary me-2">Home</a>
-        <a routerLink="/add" class="btn btn-success">Add Expense</a>
-      </nav>
-      <router-outlet></router-outlet>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" routerLink="/">💰 Expense Tracker</a>
+
+        <div>
+            <a routerLink="/" class="nav-link text-light d-inline-block me-3">
+                <i class="bi bi-list-ul"></i> List
+            </a>
+            <a routerLink="/add" class="nav-link text-light d-inline-block">
+                <i class="bi bi-plus-circle"></i> Add Expense
+            </a>
+        </div>
     </div>
+</nav>
+
+<div class="container mt-4">
+    <router-outlet></router-outlet>
+</div>
   `,
   imports: [RouterModule]
 })

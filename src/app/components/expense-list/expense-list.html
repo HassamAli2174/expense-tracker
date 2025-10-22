@@ -18,9 +18,14 @@
                 <td>{{ exp.amount | currency }}</td>
                 <td>{{ exp.category }}</td>
                 <td>{{ exp.date }}</td>
+                <td class="actions">
+                    <!-- <button class="edit-btn" (click)="editExpense(exp.id!)">Edit</button> -->
+                    <button class="edit-btn" (click)="editExpense(exp)">Edit</button>
+                    <button class="delete-btn" (click)="deleteExpense(exp.id!)">Delete</button>
+                </td>
                 <td>
-                    <a [routerLink]="['/edit', exp.id]" class="btn btn-sm btn-primary">Edit</a>
-                    <button class="btn btn-sm btn-danger" (click)="deleteExpense(exp.id)">Delete</button>
+                    <!-- <a [routerLink]="['/edit', exp.id?]" class="btn btn-sm btn-primary">Edit</a> -->
+                    <button class="btn btn-sm btn-danger" (click)="deleteExpense(exp.id!)">Delete</button>
                 </td>
             </tr>
         </tbody>

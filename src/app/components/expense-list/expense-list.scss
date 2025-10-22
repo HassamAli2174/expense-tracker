@@ -1,15 +1,170 @@
+/* ================================
+   Expense List Styles (Beautified)
+   ================================ */
+.expense-container {
+    padding: 2.5rem;
+    max-width: 900px;
+    margin: 2rem auto;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f9fbff, #f1f4f9);
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(63, 81, 181, 0.08);
+    transition: all 0.3s ease-in-out;
+}
+
+/* ---------- Header ---------- */
+.expense-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+    border-bottom: 2px solid #e0e3f5;
+    padding-bottom: 0.8rem;
+
+    h2 {
+        margin: 0;
+        color: #3f51b5;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .total {
+        font-size: 1.15rem;
+        color: #333;
+        background: #e8eaf6;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 500;
+    }
+
+    .add-btn {
+        background: linear-gradient(135deg, #3f51b5, #5c6bc0);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 0.7rem 1.4rem;
+        cursor: pointer;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+        box-shadow: 0 3px 10px rgba(63, 81, 181, 0.3);
+        transition: all 0.3s ease;
+
+        &:hover {
+            background: linear-gradient(135deg, #2c3e9e, #4a5ac7);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(63, 81, 181, 0.35);
+        }
+
+        &:active {
+            transform: scale(0.98);
+        }
+    }
+}
+
+/* ---------- Table ---------- */
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 10px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s;
+
+    th,
+    td {
+        padding: 14px 18px;
+        text-align: center;
+    }
+
+    thead {
+        background: linear-gradient(135deg, #e8eaf6, #f5f6fa);
+        color: #3f51b5;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    tbody {
+        tr {
+            transition: background 0.2s ease;
+
+            &:nth-child(even) {
+                background: #fafafa;
+            }
+
+            &:hover {
+                background: #eef2ff;
+            }
+        }
+    }
+
+    /* Actions Column */
+    .actions {
+        text-align: right;
+    }
+
+    button {
+        border: none;
+        background: none;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color 0.2s, transform 0.2s;
+    }
+
+    .edit-btn {
+        color: #2196f3;
+        margin-right: 8px;
+
+        &:hover {
+            font-weight: 400;
+            font-style: italic;
+            color: #1565c0;
+            transform: translateY(-1px);
+            // text-decoration: underline;
+        }
+    }
+
+    .delete-btn {
+        color: #e53935;
+
+        &:hover {
+            font-weight: 400;
+            font-style: italic;
+            color: #b71c1c;
+            transform: translateY(-1px);
+            // text-decoration: underline;
+        }
+    }
 }
 
-th,
-td {
-    padding: 10px;
-    border-bottom: 1px solid #ddd;
+/* ---------- Empty Message ---------- */
+.empty-message {
+    text-align: center;
+    color: #777;
+    font-style: italic;
+    margin-top: 2.5rem;
+    font-size: 1rem;
 }
 
-button {
-    margin-right: 8px;
+/* ---------- Subtle Animation ---------- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.expense-container,
+table,
+.expense-header {
+    animation: fadeInUp 0.5s ease-out;
 }
