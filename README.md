@@ -1,59 +1,89 @@
-# ExpenseTracker
+# 💰 Expense Tracker (Angular + JSON Server)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.6.
+A simple and efficient **Expense Tracker** built with **Angular** and **JSON Server**.  
+This app allows users to **add**, **edit**, **view**, and **delete** expenses, along with category selection and date tracking.  
+Perfect for learning **Angular CRUD operations**, **Reactive Forms**, and **API integration** with a mock backend.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🚀 Features
 
-```bash
-ng serve
-```
+✅ Add, edit, and delete expenses  
+✅ Category-based expense tracking  
+✅ REST API integration using **JSON Server**  
+✅ Reactive forms with validation  
+✅ Fully responsive UI with clean styling  
+✅ Reusable components and modular architecture  
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 🛠️ Tech Stack
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Frontend:** Angular 18+
+- **Backend:** JSON Server (mock API)
+- **Language:** TypeScript
+- **Styling:** CSS / SCSS
+- **Tooling:** Angular CLI
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## ⚙️ Setup Instructions
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### 1️⃣ Clone the Repository
 
 ```bash
-ng test
+git clone https://github.com/your-username/ExpenseTracker.git
+cd ExpenseTracker
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+Start the Mock Backend (JSON Server)
+```
+npx json-server --watch db.json --port 3000
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Project Structure
+src/
+│
+├── app/
+│   ├── components/
+│   │   ├── expense-list/
+│   │   ├── expense-form/
+│   │   └── ...
+│   ├── services/
+│   │   └── expense.service.ts
+│   ├── models/
+│   │   └── expense.model.ts
+│   ├── app-routing.module.ts
+│   ├── app.component.ts
+│   └── app.module.ts
+│
+├── assets/
+│   └── ...
+│
+├── environments/
+│   └── environment.ts
+│
+└── db.json
 
-## Additional Resources
+```
+ng version
+npm install -g @angular/cli
+ng new {project-name} --routing --style=scss
+ng generate class models/expense --type=model
+ng generate component components/expense-form
+ng generate service services/expense
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+What You’ll Learn
+
+Working with Reactive Forms and validations
+
+Performing CRUD operations using Angular’s HttpClient
+
+Managing API URLs from environment config
+
+Using route parameters for edit mode
+
+Handling asynchronous operations with Observables
+
+Structuring scalable Angular projects
