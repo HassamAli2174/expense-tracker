@@ -1,0 +1,28 @@
+<div class="container mt-4">
+    <h2>Expense List</h2>
+    <p>Total Spent: <strong>{{ totalAmount | currency }}</strong></p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let exp of expenses">
+                <td>{{ exp.title }}</td>
+                <td>{{ exp.amount | currency }}</td>
+                <td>{{ exp.category }}</td>
+                <td>{{ exp.date }}</td>
+                <td>
+                    <a [routerLink]="['/edit', exp.id]" class="btn btn-sm btn-primary">Edit</a>
+                    <button class="btn btn-sm btn-danger" (click)="deleteExpense(exp.id)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

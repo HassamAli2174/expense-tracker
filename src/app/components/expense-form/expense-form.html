@@ -1,0 +1,22 @@
+<div class="container mt-4">
+    <h2>{{ expenseId ? 'Edit' : 'Add' }} Expense</h2>
+    <form [formGroup]="expenseForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+            <label>Title</label>
+            <input class="form-control" formControlName="title" />
+        </div>
+        <div class="mb-3">
+            <label>Amount</label>
+            <input type="number" class="form-control" formControlName="amount" />
+        </div>
+        <div class="mb-3">
+            <label>Category</label>
+            <input class="form-control" formControlName="category" />
+        </div>
+        <div class="mb-3">
+            <label>Date</label>
+            <input type="date" class="form-control" formControlName="date" />
+        </div>
+        <button class="btn btn-success" type="submit">Save</button>
+    </form>
+</div>
